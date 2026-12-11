@@ -1,5 +1,4 @@
 <?php
-// Credenciales obtenidas desde variables de entorno (definidas en compose.yaml / .env)
 $host = getenv('DB_HOST') ?: 'mysql';
 $db   = getenv('DB_NAME');
 $user = getenv('DB_USER');
@@ -17,7 +16,6 @@ $conn->set_charset('utf8mb4');
 $res = $conn->query("SELECT id, codigo, cliente, origen, destino, peso, costo, estado, fecha_envio FROM envios ORDER BY id");
 $envios = $res ? $res->fetch_all(MYSQLI_ASSOC) : [];
 
-// Salida JSON opcional: envios.php?format=json
 if (($_GET['format'] ?? '') === 'json') {
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($envios, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);

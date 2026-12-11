@@ -1,7 +1,5 @@
-# Credenciales locales
 .env
 
-# Sistema / editor
 .DS_Store
 Thumbs.db
 .vscode/

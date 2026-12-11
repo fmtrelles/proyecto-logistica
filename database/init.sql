@@ -1,5 +1,3 @@
--- Se ejecuta automáticamente solo cuando MySQL inicializa un volumen VACÍO.
--- La base (MYSQL_DATABASE) y el usuario ya los crea la imagen oficial.
 SET NAMES utf8mb4;
 
 CREATE TABLE IF NOT EXISTS envios (
